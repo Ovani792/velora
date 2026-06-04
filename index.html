@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VELORA WEAR — Fresh Fits. Real Style.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --white: #f5f2ed;
+      --cream: #ede9e1;
+      --accent: #e8411a;
+      --accent2: #f0b429;
+      --muted: #7a7470;
+      --card-bg: #141414;
+      --border: #2a2a2a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 40px;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      letter-spacing: 4px;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex; gap: 32px; list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+
+    .nav-right { display: flex; align-items: center; gap: 16px; }
+
+    .btn-nav {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 9px 22px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      text-decoration: none;
+    }
+    .btn-nav:hover { background: #c9361a; transform: translateY(-1px); }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      width: 24px; height: 2px;
+      background: var(--white);
+      transition: all 0.3s;
+      display: block;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 120px 40px 80px;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 80% 40%, rgba(232,65,26,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 20% 70%, rgba(240,180,41,0.08) 0%, transparent 55%),
+        var(--black);
+    }
+
+    .hero-ticker {
+      position: absolute; top: 80px; left: 0; right: 0;
+      overflow: hidden; white-space: nowrap;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+      background: rgba(232,65,26,0.05);
+    }
+    .ticker-inner {
+      display: inline-block;
+      animation: ticker 25s linear infinite;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 900px; text-align: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      animation: fadeUp 0.8s 0.2s both;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(72px, 14vw, 160px);
+      line-height: 0.92;
+      letter-spacing: 2px;
+      color: var(--white);
+      animation: fadeUp 0.8s 0.4s both;
+    }
+    .hero-title .line2 { color: var(--accent); }
+
+    .hero-sub {
+      margin-top: 28px;
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 480px;
+      margin-left: auto; margin-right: auto;
+      animation: fadeUp 0.8s 0.6s both;
+    }
+
+    .hero-ctas {
+      margin-top: 40px;
+      display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+      animation: fadeUp 0.8s 0.8s both;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 16px 40px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover {
+      background: #c9361a;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(232,65,26,0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid var(--border);
+      padding: 16px 40px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+      display: inline-block;
+    }
+    .btn-outline:hover { border-color: var(--white); color: var(--white); }
+
+    .hero-badge {
+      position: absolute; right: 60px; bottom: 80px;
+      width: 110px; height: 110px;
+      border-radius: 50%;
+      background: var(--accent2);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      animation: rotate 12s linear infinite;
+      z-index: 2;
+    }
+    .hero-badge-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 14px;
+      letter-spacing: 1.5px;
+      color: var(--black);
+      line-height: 1.2;
+    }
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SECTION HEADER ── */
+    .section-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .section-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--accent);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(40px, 6vw, 72px);
+      letter-spacing: 3px;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    /* ── SECTION PADDING ── */
+    section { padding: 100px 40px; }
+
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    /* ── CATEGORIES ── */
+    #categories { background: var(--black); }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .cat-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      aspect-ratio: 3/4;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+    }
+
+    .cat-card:first-child { grid-row: span 2; aspect-ratio: auto; }
+
+    .cat-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+      display: block;
+    }
+
+    /* Category image placeholders with CSS art */
+    .cat-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 80px;
+      transition: transform 0.6s ease;
+    }
+
+    .cat-card:hover .cat-placeholder { transform: scale(1.06); }
+
+    .cat-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 50%);
+      display: flex; flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px;
+    }
+
+    .cat-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 32px;
+      letter-spacing: 3px;
+      color: var(--white);
+    }
+
+    .cat-count {
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    .cat-arrow {
+      position: absolute; top: 20px; right: 20px;
+      width: 36px; height: 36px;
+      background: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s, transform 0.3s;
+      transform: translateX(8px);
+    }
+    .cat-card:hover .cat-arrow { opacity: 1; transform: translateX(0); }
+
+    /* ── NEW DROPS ── */
+    #new-drops { background: #0e0e0e; }
+
+    .drops-header {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      margin-bottom: 48px;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+    }
+
+    .product-img-wrap {
+      position: relative;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      background: #1a1a1a;
+    }
+
+    .product-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 64px;
+      transition: transform 0.5s;
+    }
+
+    .product-card:hover .product-placeholder { transform: scale(1.05); }
+
+    .product-real-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+      display: block;
+    }
+
+    .product-card:hover .product-real-img { transform: scale(1.05); }
+
+    .product-badge {
+      position: absolute; top: 14px; left: 14px;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1px;
+      padding: 4px 10px;
+      text-transform: uppercase;
+    }
+
+    .product-badge.sold-out {
+      background: #444;
+    }
+
+    .product-info {
+      padding: 20px;
+    }
+
+    .product-name {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .product-meta {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    .product-price {
+      font-family: 'Space Mono', monospace;
+      font-size: 14px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .product-category {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .product-enquire {
+      display: block;
+      margin: 12px 20px 20px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--white);
+      padding: 10px;
+      text-align: center;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+      text-decoration: none;
+    }
+    .product-enquire:hover { background: var(--accent); border-color: var(--accent); }
+
+    /* ── ADMIN PANEL ── */
+    #admin-panel {
+      background: #080808;
+      border-top: 1px solid var(--border);
+    }
+
+    .admin-wrap {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .admin-lock {
+      text-align: center;
+    }
+
+    .admin-icon {
+      font-size: 40px;
+      margin-bottom: 16px;
+    }
+
+    .admin-form { display: none; }
+    .admin-form.active { display: block; }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-family: 'Space Mono', monospace;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--white);
+      padding: 12px 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--accent); }
+
+    .form-group textarea { resize: vertical; min-height: 80px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .admin-products-list {
+      margin-top: 40px;
+    }
+
+    .admin-product-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 18px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    .admin-product-item .item-name {
+      font-weight: 600; font-size: 14px;
+    }
+    .admin-product-item .item-price {
+      font-family: 'Space Mono', monospace;
+      font-size: 13px;
+      color: var(--accent);
+    }
+
+    .btn-delete {
+      background: none;
+      border: 1px solid #333;
+      color: var(--muted);
+      padding: 6px 14px;
+      font-size: 11px;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-delete:hover { border-color: #e03030; color: #e03030; }
+
+    .admin-tabs {
+      display: flex; gap: 0;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .admin-tab {
+      padding: 12px 24px;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: var(--muted);
+      transition: color 0.2s;
+      font-family: 'DM Sans', sans-serif;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+    }
+    .admin-tab.active { color: var(--white); border-bottom-color: var(--accent); }
+
+    /* ── MARQUEE STRIP ── */
+    .strip {
+      background: var(--accent);
+      padding: 14px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .strip-inner {
+      display: inline-block;
+      animation: ticker 20s linear infinite;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      letter-spacing: 6px;
+      color: #fff;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--black);
+    }
+
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-box {
+      aspect-ratio: 3/4;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 120px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-box::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: conic-gradient(from 0deg, transparent 0%, rgba(232,65,26,0.08) 20%, transparent 40%);
+      animation: rotate 8s linear infinite;
+    }
+
+    .about-sticker {
+      position: absolute; bottom: -20px; right: -20px;
+      width: 100px; height: 100px;
+      background: var(--accent2);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+    }
+
+    .about-sticker-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 13px;
+      letter-spacing: 1px;
+      color: var(--black);
+      line-height: 1.3;
+    }
+
+    .about-text h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(36px, 5vw, 56px);
+      letter-spacing: 3px;
+      line-height: 1.05;
+      margin-bottom: 24px;
+    }
+
+    .about-text h2 span { color: var(--accent); }
+
+    .about-text p {
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 16px;
+      font-size: 15px;
+    }
+
+    .about-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 24px; margin-top: 40px;
+    }
+
+    .stat-item { border-left: 2px solid var(--accent); padding-left: 16px; }
+
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 40px;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: #0e0e0e;
+    }
+
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start;
+    }
+
+    .contact-info h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(36px, 5vw, 60px);
+      letter-spacing: 3px;
+      margin-bottom: 20px;
+      line-height: 1;
+    }
+
+    .contact-info h2 span { color: var(--accent); }
+
+    .contact-info p {
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 40px;
+      font-size: 15px;
+    }
+
+    .social-links {
+      display: flex; flex-direction: column; gap: 12px;
+    }
+
+    .social-link {
+      display: flex; align-items: center; gap: 16px;
+      padding: 16px 20px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--white);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .social-link:hover {
+      border-color: var(--accent);
+      transform: translateX(6px);
+    }
+
+    .social-icon {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .social-icon.insta { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+    .social-icon.whatsapp { background: #25d366; }
+    .social-icon.tiktok { background: #000; border: 1px solid #333; }
+    .social-icon.phone { background: var(--accent); }
+
+    .social-info { flex: 1; }
+
+    .social-platform {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .social-handle {
+      font-weight: 600;
+      font-size: 15px;
+      margin-top: 2px;
+    }
+
+    .social-arrow { color: var(--muted); font-size: 18px; }
+
+    .contact-form-side h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      letter-spacing: 3px;
+      margin-bottom: 24px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--white);
+      padding: 14px 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus { border-color: var(--accent); }
+
+    .contact-form textarea { resize: none; height: 120px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #060606;
+      border-top: 1px solid var(--border);
+      padding: 48px 40px 32px;
+    }
+
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr;
+      gap: 48px; margin-bottom: 40px;
+    }
+
+    .footer-brand .nav-logo { font-size: 32px; display: block; margin-bottom: 12px; }
+
+    .footer-brand p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+      max-width: 260px;
+    }
+
+    .footer-col h4 {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .footer-col ul { list-style: none; }
+
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-col ul li a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--white); }
+
+    .footer-bottom {
+      max-width: 1200px; margin: 0 auto;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    .footer-bottom p {
+      color: var(--muted);
+      font-size: 12px;
+      font-family: 'Space Mono', monospace;
+    }
+
+    /* ── MOBILE NAV DRAWER ── */
+    .mobile-nav {
+      position: fixed;
+      top: 0; right: -100%; width: 280px; height: 100vh;
+      background: #0e0e0e;
+      border-left: 1px solid var(--border);
+      z-index: 200;
+      transition: right 0.35s cubic-bezier(0.4,0,0.2,1);
+      display: flex; flex-direction: column;
+      padding: 80px 32px 32px;
+      gap: 24px;
+    }
+
+    .mobile-nav.open { right: 0; }
+
+    .mobile-nav a {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      letter-spacing: 3px;
+      color: var(--white);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .mobile-nav a:hover { color: var(--accent); }
+
+    .nav-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.7);
+      z-index: 150;
+    }
+    .nav-overlay.active { display: block; }
+
+    .mobile-close {
+      position: absolute; top: 20px; right: 24px;
+      background: none; border: none;
+      color: var(--white); font-size: 24px;
+      cursor: pointer;
+    }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 300;
+      align-items: center; justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.active { display: flex; }
+
+    .modal {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      max-width: 500px; width: 100%;
+      padding: 40px;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute; top: 16px; right: 20px;
+      background: none; border: none;
+      color: var(--muted); font-size: 24px;
+      cursor: pointer;
+    }
+
+    .modal h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 32px;
+      letter-spacing: 3px;
+      margin-bottom: 8px;
+    }
+
+    .modal .modal-price {
+      font-family: 'Space Mono', monospace;
+      font-size: 22px;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .modal p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .modal-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .modal-social-btn {
+      flex: 1;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 16px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      font-size: 13px;
+      transition: opacity 0.2s;
+      min-width: 120px;
+    }
+    .modal-social-btn:hover { opacity: 0.85; }
+    .modal-social-btn.wa { background: #25d366; }
+    .modal-social-btn.ig { background: linear-gradient(135deg, #f09433, #dc2743, #bc1888); }
+    .modal-social-btn.tt { background: #111; border: 1px solid #333; }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed; bottom: 30px; right: 30px;
+      background: var(--accent);
+      color: #fff;
+      padding: 14px 24px;
+      font-weight: 600;
+      font-size: 13px;
+      z-index: 500;
+      transform: translateY(80px);
+      opacity: 0;
+      transition: all 0.35s;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* ── COMING SOON BANNER ── */
+    .coming-soon-banner {
+      background: linear-gradient(135deg, #1a1a1a, #0e0e0e);
+      border: 1px solid var(--border);
+      padding: 40px;
+      text-align: center;
+      margin-top: 60px;
+    }
+
+    .coming-soon-banner h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px;
+      letter-spacing: 4px;
+      margin-bottom: 8px;
+    }
+
+    .coming-soon-banner p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 20px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      section { padding: 70px 20px; }
+      .hero { padding: 100px 20px 60px; }
+      .cat-grid { grid-template-columns: 1fr 1fr; }
+      .cat-card:first-child { grid-column: span 2; grid-row: span 1; aspect-ratio: 16/9; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .about-box { aspect-ratio: 16/9; }
+      .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+      .hero-badge { display: none; }
+    }
+
+    @media (max-width: 560px) {
+      .products-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .cat-grid { grid-template-columns: 1fr; }
+      .cat-card:first-child { grid-column: span 1; }
+      footer { padding: 40px 20px 24px; }
+      .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#"><span>V</span>ELORA WEAR</a>
+  <ul class="nav-links">
+    <li><a href="#categories">Shop</a></li>
+    <li><a href="#new-drops">New Drops</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <a class="btn-nav" href="#contact">Order Now</a>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="nav-overlay" id="navOverlay"></div>
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="#categories" class="mobile-link">Shop</a>
+  <a href="#new-drops" class="mobile-link">New Drops</a>
+  <a href="#about" class="mobile-link">About</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+  <a href="#contact" class="btn-primary" style="text-align:center;margin-top:16px;">Order Now</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-ticker">
+    <span class="ticker-inner">VELORA WEAR &nbsp;·&nbsp; FRESH FITS &nbsp;·&nbsp; YOUTH CULTURE &nbsp;·&nbsp; STREET STYLE &nbsp;·&nbsp; NAIROBI &nbsp;·&nbsp; VELORA WEAR &nbsp;·&nbsp; FRESH FITS &nbsp;·&nbsp; YOUTH CULTURE &nbsp;·&nbsp; STREET STYLE &nbsp;·&nbsp; NAIROBI &nbsp;·&nbsp; VELORA WEAR &nbsp;·&nbsp; FRESH FITS &nbsp;·&nbsp; YOUTH CULTURE &nbsp;·&nbsp; STREET STYLE &nbsp;·&nbsp; NAIROBI &nbsp;·&nbsp;</span>
+  </div>
+  <div class="hero-content">
+    <span class="hero-tag">↓ New Collection Dropped</span>
+    <h1 class="hero-title">DRESS<br><span class="line2">DIFFERENT</span></h1>
+    <p class="hero-sub">Youth-first fashion. Street-ready fits. Shoes that slap. Velora Wear brings the energy — for the ones who actually care about style.</p>
+    <div class="hero-ctas">
+      <a href="#new-drops" class="btn-primary">Shop New Drops</a>
+      <a href="#about" class="btn-outline">Our Story</a>
+    </div>
+  </div>
+  <div class="hero-badge">
+    <span class="hero-badge-text">FRESH<br>DROPS<br>WEEKLY</span>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <span class="strip-inner">
+    VELORA WEAR &nbsp;★&nbsp; FREE DELIVERY ON ORDERS ABOVE KSH 3,000 &nbsp;★&nbsp; ALWAYS AUTHENTIC &nbsp;★&nbsp; YOUTH CULTURE &nbsp;★&nbsp; STREET STYLE &nbsp;★&nbsp; VELORA WEAR &nbsp;★&nbsp; FREE DELIVERY ON ORDERS ABOVE KSH 3,000 &nbsp;★&nbsp; ALWAYS AUTHENTIC &nbsp;★&nbsp; YOUTH CULTURE &nbsp;★&nbsp; STREET STYLE &nbsp;★&nbsp;
+  </span>
+</div>
+
+<!-- CATEGORIES -->
+<section id="categories">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Browse</span>
+      <h2 class="section-title">SHOP BY CATEGORY</h2>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card" onclick="scrollToProduct('tees')">
+        <div class="cat-placeholder" style="background: linear-gradient(135deg,#1a1a1a,#2a1510); color:#e8411a">👕</div>
+        <div class="cat-overlay">
+          <div>
+            <div class="cat-name">TOPS & TEES</div>
+            <div class="cat-count">Oversized · Graphic · Essential</div>
+          </div>
+        </div>
+        <div class="cat-arrow">→</div>
+      </div>
+      <div class="cat-card" onclick="scrollToProduct('pants')">
+        <div class="cat-placeholder" style="background: linear-gradient(135deg,#111,#1a1820); color:#6c63ff">👖</div>
+        <div class="cat-overlay">
+          <div>
+            <div class="cat-name">BOTTOMS</div>
+            <div class="cat-count">Cargos · Jeans · Joggers</div>
+          </div>
+        </div>
+        <div class="cat-arrow">→</div>
+      </div>
+      <div class="cat-card" onclick="scrollToProduct('kicks')">
+        <div class="cat-placeholder" style="background: linear-gradient(135deg,#111,#1a1a12); color:#f0b429">👟</div>
+        <div class="cat-overlay">
+          <div>
+            <div class="cat-name">KICKS</div>
+            <div class="cat-count">Sneakers · Clean Shoes</div>
+          </div>
+        </div>
+        <div class="cat-arrow">→</div>
+      </div>
+      <div class="cat-card" onclick="scrollToProduct('sets')">
+        <div class="cat-placeholder" style="background: linear-gradient(135deg,#0e0e0e,#161612); color:#e8411a">🧥</div>
+        <div class="cat-overlay">
+          <div>
+            <div class="cat-name">OUTERWEAR</div>
+            <div class="cat-count">Hoodies · Jackets · Sets</div>
+          </div>
+        </div>
+        <div class="cat-arrow">→</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEW DROPS -->
+<section id="new-drops">
+  <div class="container">
+    <div class="drops-header">
+      <div>
+        <span class="section-tag">Just Landed</span>
+        <h2 class="section-title">NEW DROPS</h2>
+      </div>
+      <a href="#contact" class="btn-outline" style="margin-bottom:4px">Order Any Item →</a>
+    </div>
+    <div class="products-grid" id="productsGrid">
+      <!-- Injected by JS -->
+    </div>
+    <div class="coming-soon-banner" id="physicalShopBanner">
+      <h3>🏪 PHYSICAL SHOP — COMING SOON</h3>
+      <p>We're bringing Velora Wear to the streets. Walk in, try it on, own it. Coming soon to Nairobi.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="about-box">👗</div>
+        <div class="about-sticker">
+          <span class="about-sticker-text">EST.<br>2024<br>🔥</span>
+        </div>
+      </div>
+      <div class="about-text">
+        <h2>BUILT FOR THE <span>STREETS</span><br>WORN BY THE <span>CULTURE</span></h2>
+        <p>Velora Wear was born out of a simple idea — young people deserve clothes that actually go hard. Not overpriced imports. Real style, real prices, right here.</p>
+        <p>We curate fresh fits for the youth: oversized tees, cargo pants, clean kicks, and statement outerwear. Everything is youth-first, culture-driven, and made to be worn loud.</p>
+        <p>We're currently online and soon going physical. Stay close.</p>
+        <div class="about-stats">
+          <div class="stat-item">
+            <div class="stat-num">100+</div>
+            <div class="stat-label">Happy Customers</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">50+</div>
+            <div class="stat-label">Items In Stock</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">4</div>
+            <div class="stat-label">Categories</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <span class="section-tag">Get In Touch</span>
+        <h2>LET'S<br><span>TALK</span></h2>
+        <p>DM us on any platform to place an order, ask about sizes, or just chat fits. We're always online and ready to sort you out.</p>
+        <div class="social-links">
+          <a href="https://wa.me/254713945833" target="_blank" class="social-link">
+            <div class="social-icon whatsapp">💬</div>
+            <div class="social-info">
+              <div class="social-platform">WhatsApp</div>
+              <div class="social-handle">+254 713 945 833</div>
+            </div>
+            <span class="social-arrow">→</span>
+          </a>
+          <a href="https://instagram.com/velorawear" target="_blank" class="social-link">
+            <div class="social-icon insta">📸</div>
+            <div class="social-info">
+              <div class="social-platform">Instagram</div>
+              <div class="social-handle">@velorawear</div>
+            </div>
+            <span class="social-arrow">→</span>
+          </a>
+          <a href="https://tiktok.com/@velorawear" target="_blank" class="social-link">
+            <div class="social-icon tiktok">🎵</div>
+            <div class="social-info">
+              <div class="social-platform">TikTok</div>
+              <div class="social-handle">@velorawear</div>
+            </div>
+            <span class="social-arrow">→</span>
+          </a>
+          <a href="tel:+254713945833" class="social-link">
+            <div class="social-icon phone">📞</div>
+            <div class="social-info">
+              <div class="social-platform">Phone / M-Pesa</div>
+              <div class="social-handle">+254 713 945 833</div>
+            </div>
+            <span class="social-arrow">→</span>
+          </a>
+        </div>
+      </div>
+      <div class="contact-form-side">
+        <h3>SEND A MESSAGE</h3>
+        <div class="contact-form">
+          <input type="text" id="msgName" placeholder="Your name" />
+          <input type="text" id="msgItem" placeholder="Item you're interested in" />
+          <textarea id="msgText" placeholder="Your message or order details..."></textarea>
+          <button class="btn-primary" style="width:100%;padding:16px;" onclick="sendWhatsApp()">Send via WhatsApp →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADMIN PANEL -->
+<section id="admin-panel">
+  <div class="container">
+    <div class="admin-wrap">
+      <div class="section-header">
+        <span class="section-tag">Admin</span>
+        <h2 class="section-title">MANAGE STORE</h2>
+      </div>
+
+      <div id="adminLock" class="admin-lock">
+        <div class="admin-icon">🔒</div>
+        <p style="color:var(--muted);margin-bottom:24px;font-size:14px;">Admin access only. Enter password to manage products.</p>
+        <div style="display:flex;gap:12px;max-width:360px;margin:0 auto;">
+          <input type="password" id="adminPassInput" placeholder="Admin password" style="flex:1;background:var(--card-bg);border:1px solid var(--border);color:var(--white);padding:12px 16px;font-family:'DM Sans',sans-serif;font-size:14px;outline:none;" />
+          <button class="btn-primary" onclick="unlockAdmin()">Enter</button>
+        </div>
+      </div>
+
+      <div id="adminForm" class="admin-form">
+        <div class="admin-tabs">
+          <button class="admin-tab active" onclick="switchTab('add',this)">Add Product</button>
+          <button class="admin-tab" onclick="switchTab('manage',this)">Manage Products</button>
+          <button class="admin-tab" onclick="switchTab('settings',this)">Settings</button>
+        </div>
+
+        <!-- ADD PRODUCT TAB -->
+        <div id="tabAdd">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Product Name</label>
+              <input type="text" id="pName" placeholder="e.g. Oversized Graphic Tee" />
+            </div>
+            <div class="form-group">
+              <label>Price (KSH)</label>
+              <input type="number" id="pPrice" placeholder="e.g. 1200" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Category</label>
+              <select id="pCategory">
+                <option value="Tops & Tees">Tops & Tees</option>
+                <option value="Bottoms">Bottoms</option>
+                <option value="Kicks">Kicks</option>
+                <option value="Outerwear">Outerwear</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Status</label>
+              <select id="pStatus">
+                <option value="New">New</option>
+                <option value="Hot">Hot</option>
+                <option value="Limited">Limited</option>
+                <option value="Sold Out">Sold Out</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="pDesc" placeholder="Brief description of the item..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Product Photo (recommended — customers trust real pics)</label>
+            <div id="imgUploadArea" onclick="document.getElementById('pImageFile').click()" style="width:100%;height:180px;background:var(--card-bg);border:2px dashed var(--border);display:flex;align-items:center;justify-content:center;flex-direction:column;cursor:pointer;overflow:hidden;transition:border-color 0.2s;position:relative;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">
+              <div id="imgUploadPrompt" style="text-align:center;pointer-events:none;">
+                <div style="font-size:36px;margin-bottom:8px;">📷</div>
+                <div style="font-size:13px;color:var(--muted);">Tap to upload product photo</div>
+                <div style="font-size:11px;color:#555;margin-top:4px;">JPG or PNG · customers will see this</div>
+              </div>
+              <img id="imgPreview" src="" alt="" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" />
+            </div>
+            <input type="file" id="pImageFile" accept="image/jpeg,image/png,image/webp" style="display:none;" onchange="previewImage(event)" />
+          </div>
+          <div class="form-group">
+            <label>Fallback Emoji (shows if no photo uploaded)</label>
+            <input type="text" id="pEmoji" placeholder="e.g. 👕 or 👟" value="👕" />
+          </div>
+          <button class="btn-primary" style="padding:14px 36px;" onclick="addProduct()">Add to Store →</button>
+        </div>
+
+        <!-- MANAGE TAB -->
+        <div id="tabManage" style="display:none;">
+          <div id="adminProductsList" class="admin-products-list"></div>
+        </div>
+
+        <!-- SETTINGS TAB -->
+        <div id="tabSettings" style="display:none;">
+          <div class="form-group">
+            <label>WhatsApp Number</label>
+            <input type="text" id="setWA" placeholder="+254700000000" />
+          </div>
+          <div class="form-group">
+            <label>Instagram Handle</label>
+            <input type="text" id="setIG" placeholder="@velorawear" />
+          </div>
+          <div class="form-group">
+            <label>TikTok Handle</label>
+            <input type="text" id="setTT" placeholder="@velorawear" />
+          </div>
+          <button class="btn-primary" style="padding:14px 36px;" onclick="saveSettings()">Save Settings →</button>
+          <button class="btn-outline" style="padding:14px 36px;margin-left:12px;" onclick="lockAdmin()">Lock Admin</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="nav-logo" href="#"><span>V</span>ELORA</a>
+      <p>Youth-first fashion. Street-ready fits. Velora Wear brings the energy wherever you are.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#categories">Tops & Tees</a></li>
+        <li><a href="#categories">Bottoms</a></li>
+        <li><a href="#categories">Kicks</a></li>
+        <li><a href="#categories">Outerwear</a></li>
+        <li><a href="#new-drops">New Drops</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="https://instagram.com/velorawear" target="_blank">Instagram</a></li>
+        <li><a href="https://tiktok.com/@velorawear" target="_blank">TikTok</a></li>
+        <li><a href="https://wa.me/254700000000" target="_blank">WhatsApp</a></li>
+        <li><a href="tel:+254700000000">Call Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 VELORA WEAR. All rights reserved.</p>
+    <p>Made with 🔥 in Nairobi</p>
+  </div>
+</footer>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="productModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div style="font-size:60px;margin-bottom:16px;" id="modalEmoji">👕</div>
+    <h3 id="modalName">Product Name</h3>
+    <div class="modal-price" id="modalPrice">KSH 0</div>
+    <p id="modalDesc">Product description here.</p>
+    <div class="modal-actions">
+      <a id="modalWA" href="#" target="_blank" class="modal-social-btn wa">💬 WhatsApp</a>
+      <a id="modalIG" href="#" target="_blank" class="modal-social-btn ig">📸 Instagram</a>
+      <a id="modalTT" href="#" target="_blank" class="modal-social-btn tt">🎵 TikTok</a>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">Product added! 🔥</div>
+
+<script>
+  // ── INITIAL DATA ──
+  const DEFAULT_PRODUCTS = [
+    { id:1, name:"Oversized Drop Shoulder Tee", price:1200, category:"Tops & Tees", status:"New", emoji:"👕", desc:"Premium heavyweight cotton. Dropped shoulders, raw hem. Goes with everything." },
+    { id:2, name:"Acid Wash Cargo Pants", price:2200, category:"Bottoms", status:"Hot", emoji:"👖", desc:"Multi-pocket cargos with zip details. Acid washed. Street-ready." },
+    { id:3, name:"Clean White Kicks", price:3500, category:"Kicks", status:"New", emoji:"👟", desc:"Fresh white low-cut sneakers. Minimal logo. Versatile enough for any fit." },
+    { id:4, name:"Oversized Zip Hoodie", price:2800, category:"Outerwear", status:"Limited", emoji:"🧥", desc:"Heavy-weight fleece. Oversized fit with front zip and kangaroo pocket." },
+    { id:5, name:"Graphic Print Tee — Vol.2", price:1100, category:"Tops & Tees", status:"Hot", emoji:"🎽", desc:"Bold statement print. Relaxed fit. 100% cotton. Washes well." },
+    { id:6, name:"Slim Fit Denim", price:2500, category:"Bottoms", status:"New", emoji:"🩳", desc:"Classic 5-pocket denim. Slim through thigh, slightly tapered. Stretchy." },
+    { id:7, name:"Puffer Vest", price:3200, category:"Outerwear", status:"Limited", emoji:"🧥", desc:"Lightweight puffer vest. Keeps you warm without the bulk. Navy & Black available." },
+    { id:8, name:"Low-Top Lifestyle Sneakers", price:4200, category:"Kicks", status:"New", emoji:"👞", desc:"Clean silhouette, cushioned sole. Perfect for daily wear and casual fits." },
+  ];
+
+  let products = JSON.parse(localStorage.getItem('velora_products') || JSON.stringify(DEFAULT_PRODUCTS));
+  let nextId = Math.max(...products.map(p=>p.id)) + 1;
+  let settings = JSON.parse(localStorage.getItem('velora_settings') || '{"wa":"+254700000000","ig":"velorawear","tt":"velorawear"}');
+  const ADMIN_PASS = "velora2024";
+
+  function saveProducts() { localStorage.setItem('velora_products', JSON.stringify(products)); }
+
+  // ── RENDER PRODUCTS ──
+  function renderProducts() {
+    const grid = document.getElementById('productsGrid');
+    grid.innerHTML = '';
+    products.forEach(p => {
+      const isSoldOut = p.status === 'Sold Out';
+      const imgHTML = p.image
+        ? `<img class="product-real-img" src="${p.image}" alt="${p.name}" />`
+        : `<div class="product-placeholder">${p.emoji}</div>`;
+      grid.innerHTML += `
+        <div class="product-card" onclick="openModal(${p.id})">
+          <div class="product-img-wrap">
+            ${imgHTML}
+            <div class="product-badge ${isSoldOut?'sold-out':''}">${p.status}</div>
+          </div>
+          <div class="product-info">
+            <div class="product-name">${p.name}</div>
+            <div class="product-meta">
+              <div class="product-price">KSH ${Number(p.price).toLocaleString()}</div>
+              <div class="product-category">${p.category}</div>
+            </div>
+          </div>
+          <a class="product-enquire" onclick="event.stopPropagation();openModal(${p.id})">Enquire →</a>
+        </div>`;
+    });
+  }
+
+  // ── MODAL ──
+  function openModal(id) {
+    const p = products.find(x => x.id === id);
+    if (!p) return;
+    const mImgEl = document.getElementById('modalEmoji');
+    if (p.image) {
+      mImgEl.innerHTML = `<img src="${p.image}" alt="${p.name}" style="width:100%;max-height:220px;object-fit:cover;display:block;margin-bottom:0;" />`;
+      mImgEl.style.fontSize = '0';
+      mImgEl.style.marginBottom = '0';
+    } else {
+      mImgEl.textContent = p.emoji;
+      mImgEl.style.fontSize = '60px';
+      mImgEl.style.marginBottom = '16px';
+    }
+    document.getElementById('modalName').textContent = p.name;
+    document.getElementById('modalPrice').textContent = `KSH ${Number(p.price).toLocaleString()}`;
+    document.getElementById('modalDesc').textContent = p.desc;
+    const msg = encodeURIComponent(`Hi Velora Wear! I'm interested in the *${p.name}* (KSH ${Number(p.price).toLocaleString()}). Is it available?`);
+    document.getElementById('modalWA').href = `https://wa.me/${settings.wa.replace(/\D/g,'')}?text=${msg}`;
+    document.getElementById('modalIG').href = `https://instagram.com/${settings.ig}`;
+    document.getElementById('modalTT').href = `https://tiktok.com/@${settings.tt}`;
+    document.getElementById('productModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('productModal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('productModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  // ── ADMIN ──
+  function unlockAdmin() {
+    const pass = document.getElementById('adminPassInput').value;
+    if (pass === ADMIN_PASS) {
+      document.getElementById('adminLock').style.display = 'none';
+      document.getElementById('adminForm').classList.add('active');
+      renderAdminList();
+    } else {
+      showToast('Wrong password ❌');
+    }
+  }
+
+  function lockAdmin() {
+    document.getElementById('adminLock').style.display = 'block';
+    document.getElementById('adminForm').classList.remove('active');
+    document.getElementById('adminPassInput').value = '';
+  }
+
+  function switchTab(tab, btn) {
+    document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tabAdd').style.display = tab==='add'?'block':'none';
+    document.getElementById('tabManage').style.display = tab==='manage'?'block':'none';
+    document.getElementById('tabSettings').style.display = tab==='settings'?'block':'none';
+    if (tab==='manage') renderAdminList();
+    if (tab==='settings') loadSettings();
+  }
+
+  function addProduct() {
+    const name = document.getElementById('pName').value.trim();
+    const price = document.getElementById('pPrice').value;
+    const category = document.getElementById('pCategory').value;
+    const status = document.getElementById('pStatus').value;
+    const desc = document.getElementById('pDesc').value.trim();
+    const emoji = document.getElementById('pEmoji').value.trim() || '👕';
+    const imagePreview = document.getElementById('imgPreview');
+    const image = (imagePreview && imagePreview.style.display !== 'none' && imagePreview.src) ? imagePreview.src : null;
+
+    if (!name || !price) { showToast('Fill in name and price ⚠️'); return; }
+
+    products.push({ id: nextId++, name, price: Number(price), category, status, emoji, image, desc });
+    saveProducts();
+    renderProducts();
+    showToast('Product added to store! 🔥');
+
+    // Reset form
+    ['pName','pPrice','pDesc'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('pEmoji').value = '👕';
+    document.getElementById('pImageFile').value = '';
+    imagePreview.src = '';
+    imagePreview.style.display = 'none';
+    document.getElementById('imgUploadPrompt').style.display = 'flex';
+  }
+
+  function previewImage(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const preview = document.getElementById('imgPreview');
+      const prompt = document.getElementById('imgUploadPrompt');
+      preview.src = e.target.result;
+      preview.style.display = 'block';
+      prompt.style.display = 'none';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function renderAdminList() {
+    const el = document.getElementById('adminProductsList');
+    el.innerHTML = products.map(p => {
+      const thumb = p.image
+        ? `<img src="${p.image}" style="width:44px;height:44px;object-fit:cover;border:1px solid var(--border);flex-shrink:0;" />`
+        : `<div style="width:44px;height:44px;background:var(--black);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">${p.emoji}</div>`;
+      return `
+      <div class="admin-product-item">
+        <div style="display:flex;align-items:center;gap:14px;">
+          ${thumb}
+          <div>
+            <div class="item-name">${p.name}</div>
+            <div class="product-category" style="font-size:11px;color:var(--muted);margin-top:3px;">${p.category} · ${p.status}</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span class="item-price">KSH ${Number(p.price).toLocaleString()}</span>
+          <button class="btn-delete" onclick="deleteProduct(${p.id})">Delete</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function deleteProduct(id) {
+    if (!confirm('Delete this product?')) return;
+    products = products.filter(p => p.id !== id);
+    saveProducts();
+    renderProducts();
+    renderAdminList();
+    showToast('Product removed.');
+  }
+
+  function loadSettings() {
+    document.getElementById('setWA').value = settings.wa;
+    document.getElementById('setIG').value = settings.ig;
+    document.getElementById('setTT').value = settings.tt;
+  }
+
+  function saveSettings() {
+    settings.wa = document.getElementById('setWA').value.trim();
+    settings.ig = document.getElementById('setIG').value.replace('@','').trim();
+    settings.tt = document.getElementById('setTT').value.replace('@','').trim();
+    localStorage.setItem('velora_settings', JSON.stringify(settings));
+    showToast('Settings saved ✅');
+  }
+
+  // ── WHATSAPP CONTACT FORM ──
+  function sendWhatsApp() {
+    const name = document.getElementById('msgName').value.trim();
+    const item = document.getElementById('msgItem').value.trim();
+    const msg = document.getElementById('msgText').value.trim();
+    const text = encodeURIComponent(`Hello Velora Wear!\nName: ${name||'Customer'}\nItem: ${item||'General inquiry'}\nMessage: ${msg||'I want to know more about your products.'}`);
+    window.open(`https://wa.me/${settings.wa.replace(/\D/g,'')}?text=${text}`, '_blank');
+  }
+
+  // ── MOBILE NAV ──
+  const hamburger = document.getElementById('hamburgerBtn');
+  const mobileNav = document.getElementById('mobileNav');
+  const navOverlay = document.getElementById('navOverlay');
+  const mobileClose = document.getElementById('mobileClose');
+
+  hamburger.addEventListener('click', () => {
+    mobileNav.classList.add('open');
+    navOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  });
+
+  function closeMenu() {
+    mobileNav.classList.remove('open');
+    navOverlay.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  mobileClose.addEventListener('click', closeMenu);
+  navOverlay.addEventListener('click', closeMenu);
+  document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', closeMenu));
+
+  // ── TOAST ──
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  // ── SCROLL TO PRODUCTS ──
+  function scrollToProduct(cat) {
+    document.getElementById('new-drops').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // ── SCROLL REVEAL ──
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.product-card, .cat-card, .social-link, .stat-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+
+  // ── INIT ──
+  renderProducts();
+</script>
+</body>
+</html>
