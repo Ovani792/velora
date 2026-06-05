@@ -1405,6 +1405,11 @@
   let products = JSON.parse(localStorage.getItem('velora_products') || JSON.stringify(DEFAULT_PRODUCTS));
   let nextId = Math.max(...products.map(p=>p.id)) + 1;
   let settings = JSON.parse(localStorage.getItem('velora_settings') || '{"wa":"+254713945833","ig":"velorawear","tt":"velorawear"}');
+  // Migrate any saved copy of the old placeholder number to the current one
+  if (settings.wa && settings.wa.replace(/\D/g,'') === '254700000000') {
+    settings.wa = '+254713945833';
+    localStorage.setItem('velora_settings', JSON.stringify(settings));
+  }
   const ADMIN_PASS = "velora2024";
 
   function saveProducts() { localStorage.setItem('velora_products', JSON.stringify(products)); }
