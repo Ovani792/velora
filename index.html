@@ -1331,6 +1331,20 @@
           </div>
           <button class="btn-primary" style="padding:14px 36px;" onclick="saveSettings()">Save Settings →</button>
           <button class="btn-outline" style="padding:14px 36px;margin-left:12px;" onclick="lockAdmin()">Lock Admin</button>
+
+          <div class="form-group" style="margin-top:40px;">
+            <label>Publish Products (paste into index.html to make them live for everyone)</label>
+            <p style="color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:12px;">Products you add are only saved in this browser. To show them to customers, click Export, then replace the <code>DEFAULT_PRODUCTS</code> array in <code>index.html</code> with the copied code, bump <code>PRODUCTS_VERSION</code>, and redeploy.</p>
+            <button class="btn-outline" style="padding:14px 36px;" onclick="exportProducts()">Export Products Code →</button>
+            <textarea id="exportOutput" readonly style="margin-top:16px;display:none;width:100%;min-height:160px;font-family:'Space Mono',monospace;font-size:12px;background:var(--card-bg);border:1px solid var(--border);color:var(--white);padding:12px 16px;outline:none;"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Import Products (paste exported code to restore a catalog)</label>
+            <p style="color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:12px;">Paste a <code>DEFAULT_PRODUCTS</code> snippet (or a raw JSON array) below and click Import to load it into this browser.</p>
+            <textarea id="importInput" placeholder="const DEFAULT_PRODUCTS = [ ... ];" style="width:100%;min-height:160px;font-family:'Space Mono',monospace;font-size:12px;background:var(--card-bg);border:1px solid var(--border);color:var(--white);padding:12px 16px;outline:none;"></textarea>
+            <button class="btn-outline" style="padding:14px 36px;margin-top:16px;" onclick="importProducts()">Import Products →</button>
+          </div>
         </div>
       </div>
     </div>
@@ -1402,8 +1416,19 @@
     { id:8, name:"Low-Top Lifestyle Sneakers", price:4200, category:"Kicks", status:"New", emoji:"👞", desc:"Clean silhouette, cushioned sole. Perfect for daily wear and casual fits." },
   ];
 
-  let products = JSON.parse(localStorage.getItem('velora_products') || JSON.stringify(DEFAULT_PRODUCTS));
-  let nextId = Math.max(...products.map(p=>p.id)) + 1;
+  // Bump this whenever DEFAULT_PRODUCTS changes so returning visitors get the
+  // newly published catalog instead of their cached (older) copy.
+  const PRODUCTS_VERSION = 1;
+
+  let products;
+  if (localStorage.getItem('velora_products_version') === String(PRODUCTS_VERSION)) {
+    products = JSON.parse(localStorage.getItem('velora_products') || JSON.stringify(DEFAULT_PRODUCTS));
+  } else {
+    products = DEFAULT_PRODUCTS.slice();
+    localStorage.setItem('velora_products', JSON.stringify(products));
+    localStorage.setItem('velora_products_version', String(PRODUCTS_VERSION));
+  }
+  let nextId = products.length ? Math.max(...products.map(p=>p.id)) + 1 : 1;
   let settings = JSON.parse(localStorage.getItem('velora_settings') || '{"wa":"+254713945833","ig":"velorawear","tt":"velorawear"}');
   // Migrate any saved copy of the old placeholder number to the current one
   if (settings.wa && settings.wa.replace(/\D/g,'') === '254700000000') {
@@ -1587,6 +1612,54 @@
     settings.tt = document.getElementById('setTT').value.replace('@','').trim();
     localStorage.setItem('velora_settings', JSON.stringify(settings));
     showToast('Settings saved ✅');
+  }
+
+  // ── EXPORT PRODUCTS ──
+  // Outputs the current product list as a DEFAULT_PRODUCTS array so it can be
+  // pasted into index.html and committed, making the catalog live for everyone.
+  function exportProducts() {
+    const lines = products.map(p => `    ${JSON.stringify(p)},`).join('\n');
+    const code = `const DEFAULT_PRODUCTS = [\n${lines}\n  ];`;
+    const out = document.getElementById('exportOutput');
+    out.value = code;
+    out.style.display = 'block';
+    out.select();
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(code).then(
+        () => showToast('Products code copied 📋'),
+        () => showToast('Copy the code below ⬇️')
+      );
+    } else {
+      showToast('Copy the code below ⬇️');
+    }
+  }
+
+  // ── IMPORT PRODUCTS ──
+  // Accepts a DEFAULT_PRODUCTS snippet or a raw JSON array and loads it.
+  function importProducts() {
+    const raw = document.getElementById('importInput').value.trim();
+    if (!raw) { showToast('Paste exported code first ⚠️'); return; }
+    const start = raw.indexOf('[');
+    const end = raw.lastIndexOf(']');
+    if (start === -1 || end === -1 || end < start) { showToast('Could not find a product array ❌'); return; }
+    let parsed;
+    try {
+      parsed = JSON.parse(raw.slice(start, end + 1));
+    } catch (e) {
+      showToast('Invalid format — check the code ❌');
+      return;
+    }
+    if (!Array.isArray(parsed) || !parsed.every(p => p && typeof p === 'object' && 'id' in p && 'name' in p)) {
+      showToast('That is not a valid product list ❌');
+      return;
+    }
+    products = parsed;
+    nextId = products.length ? Math.max(...products.map(p=>p.id)) + 1 : 1;
+    saveProducts();
+    renderProducts();
+    renderAdminList();
+    document.getElementById('importInput').value = '';
+    showToast('Products imported 🔥');
   }
 
   // ── WHATSAPP CONTACT FORM ──
